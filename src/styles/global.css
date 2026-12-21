@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+/* Tema por defecto: Papel */
+:root {
+  --bg: #f8f3e8;
+  --card: #fffdf8;
+  --text: #2c221e;
+  --muted: #6e5e54;
+  --border: #e5dccb;
+  --accent: #6e3b1f;
+  --accent-soft: #f0e6d6;
+  --font-oracion: 18px;
+}
+
+/* Tema Claro */
+:root[data-theme='claro'] {
+  --bg: #ffffff;
+  --card: #f7f7f7;
+  --text: #1a1a1a;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --accent: #6e3b1f;
+  --accent-soft: #f2ebe6;
+}
+
+/* Tema Noche */
+:root[data-theme='noche'] {
+  --bg: #181412;
+  --card: #241e1b;
+  --text: #f3ece4;
+  --muted: #b0a296;
+  --border: #3a302b;
+  --accent: #c98a5b;
+  --accent-soft: #332721;
+}
+
+/* Clase para que la oración obedezca al botón A- / A+ */
+.texto-oracion {
+  font-size: var(--font-oracion);
+}
