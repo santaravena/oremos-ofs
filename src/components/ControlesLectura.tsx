@@ -1,111 +1,122 @@
 import { useEffect, useState } from 'preact/hooks';
 
-const TAMAÑOS = ['1.05rem', '1.2rem', '1.35rem', '1.55rem', '1.75rem'];
+type Tema = 'papel' | 'claro' | 'noche';
+
+const TAMANOS = [16, 18, 20, 22, 24, 26];
+const CLAVE_TEMA = 'oremos-tema';
+const CLAVE_TAMANO = 'oremos-tamano';
 
 export default function ControlesLectura() {
   const [abierto, setAbierto] = useState(false);
-  const [idxTam, setIdxTam] = useState(1);
-  const [tema, setTema] = useState('papel');
+  const [tema, setTema] = useState<Tema>('papel');
+  const [indiceTamano, setIndiceTamano] = useState(1); // 18px por defecto
 
   useEffect(() => {
-    const tamGuardado = localStorage.getItem('oremos-tamano');
-    const temaGuardado = localStorage.getItem('oremos-tema') || 'papel';
-
-    if (tamGuardado !== null) {
-      const idx = Number(tamGuardado);
-      setIdxTam(idx);
-      aplicarTamaño(idx);
+    const temaGuardado = localStorage.getItem(CLAVE_TEMA) as Tema | null;
+    if (temaGuardado && ['papel', 'claro', 'noche'].includes(temaGuardado)) {
+      setTema(temaGuardado);
+      document.documentElement.dataset.theme = temaGuardado;
     }
-    setTema(temaGuardado);
-    document.documentElement.dataset.tema = temaGuardado;
+
+    const tamanoGuardado = Number(localStorage.getItem(CLAVE_TAMANO));
+    const idx = TAMANOS.indexOf(tamanoGuardado);
+    if (idx !== -1) {
+      setIndiceTamano(idx);
+      document.documentElement.style.setProperty(
+        '--font-oracion',
+        `${TAMANOS[idx]}px`
+      );
+    }
   }, []);
 
-  const aplicarTamaño = (idx: number) => {
-    const el = document.getElementById('texto-oracion');
-    if (el) {
-      el.style.fontSize = TAMAÑOS[idx];
-    }
-  };
-
-  const cambiarTamaño = (delta: number) => {
-    const nuevo = Math.min(TAMAÑOS.length - 1, Math.max(0, idxTam + delta));
-    setIdxTam(nuevo);
-    localStorage.setItem('oremos-tamano', String(nuevo));
-    aplicarTamaño(nuevo);
-  };
-
-  const cambiarTema = (nuevoTema: string) => {
+  const cambiarTema = (nuevoTema: Tema) => {
     setTema(nuevoTema);
-    localStorage.setItem('oremos-tema', nuevoTema);
-    document.documentElement.dataset.tema = nuevoTema;
+    document.documentElement.dataset.theme = nuevoTema;
+    localStorage.setItem(CLAVE_TEMA, nuevoTema);
+  };
+
+  const cambiarTamano = (nuevoIndice: number) => {
+    if (nuevoIndice < 0 || nuevoIndice >= TAMANOS.length) return;
+    setIndiceTamano(nuevoIndice);
+    const px = TAMANOS[nuevoIndice];
+    document.documentElement.style.setProperty('--font-oracion', `${px}px`);
+    localStorage.setItem(CLAVE_TAMANO, String(px));
   };
 
   return (
     <div class="relative">
       <button
+        type="button"
         onClick={() => setAbierto(!abierto)}
-        class="flex items-center gap-1.5 rounded-full border border-(--border)] bg-(--card)] px-3 py-1.5 text-sm font-semibold text-(--text)] shadow-sm transition active:scale-95"
+        class="flex h-10 items-center gap-1 rounded-xl border border-(--border) bg-(--card) px-3 text-sm font-bold text-(--text) shadow-sm transition hover:bg-(--accent-soft) active:scale-95"
         aria-label="Ajustes de lectura"
+        aria-expanded={abierto}
       >
         <span>Aa</span>
       </button>
 
       {abierto && (
-        <div class="absolute right-0 top-11 z-40 w-56 rounded-2xl border border-(--border)] bg-(--card)] p-4 shadow-xl">
-          <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-(--muted)]">
-            Tamaño de letra
-          </p>
-          <div class="mb-4 flex items-center gap-2">
-            <button
-              onClick={() => cambiarTamaño(-1)}
-              disabled={idxTam === 0}
-              class="flex-1 rounded-xl border border-(--border)] py-2 text-sm font-bold text-(--text)] disabled:opacity-30 active:bg-(--accent-soft)]"
-            >
-              A-
-            </button>
-            <button
-              onClick={() => cambiarTamaño(1)}
-              disabled={idxTam === TAMAÑOS.length - 1}
-              class="flex-1 rounded-xl border border-(--border)] py-2 text-lg font-bold text-(--text)] disabled:opacity-30 active:bg-(--accent-soft)]"
-            >
-              A+
-            </button>
+        <div
+          class="fixed inset-0 z-40"
+          onClick={() => setAbierto(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {abierto && (
+        <div class="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-(--border) bg-(--card) p-4 shadow-xl">
+          {/* Tamaño de letra */}
+          <div class="mb-4">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-(--muted)">
+              Tamaño de letra
+            </p>
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => cambiarTamano(indiceTamano - 1)}
+                disabled={indiceTamano === 0}
+                class="flex-1 rounded-xl border border-(--border) bg-(--bg) py-2 text-sm font-bold text-(--text) transition active:scale-95 disabled:opacity-40"
+              >
+                A-
+              </button>
+              <span class="min-w-10 text-center text-xs font-medium text-(--muted)">
+                {TAMANOS[indiceTamano]}px
+              </span>
+              <button
+                type="button"
+                onClick={() => cambiarTamano(indiceTamano + 1)}
+                disabled={indiceTamano === TAMANOS.length - 1}
+                class="flex-1 rounded-xl border border-(--border) bg-(--bg) py-2 text-base font-bold text-(--text) transition active:scale-95 disabled:opacity-40"
+              >
+                A+
+              </button>
+            </div>
           </div>
 
-          <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-(--muted)]">
-            Fondo
-          </p>
-          <div class="grid grid-cols-3 gap-2">
-            <button
-              onClick={() => cambiarTema('papel')}
-              class={`rounded-xl border py-2 text-xs font-semibold ${
-                tema === 'papel'
-                  ? 'border-(--accent)] bg-[#f8f3e8] text-[#2c241e]'
-                  : 'border-(--border)] bg-[#f8f3e8]/60 text-[#2c241e]'
-              }`}
-            >
-              Papel
-            </button>
-            <button
-              onClick={() => cambiarTema('claro')}
-              class={`rounded-xl border py-2 text-xs font-semibold ${
-                tema === 'claro'
-                  ? 'border-(--accent)] bg-white text-stone-900'
-                  : 'border-(--border)] bg-white/70 text-stone-900'
-              }`}
-            >
-              Claro
-            </button>
-            <button
-              onClick={() => cambiarTema('noche')}
-              class={`rounded-xl border py-2 text-xs font-semibold ${
-                tema === 'noche'
-                  ? 'border-(--accent)] bg-[#171412] text-[#ede4d8]'
-                  : 'border-(--border)] bg-[#171412]/85 text-[#ede4d8]'
-              }`}
-            >
-              Noche
-            </button>
+          {/* Tema */}
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-(--muted)">
+              Tema
+            </p>
+            <div class="grid grid-cols-3 gap-2">
+              {(['papel', 'claro', 'noche'] as Tema[]).map((t) => {
+                const activo = tema === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => cambiarTema(t)}
+                    class={`rounded-xl border py-2 text-xs font-semibold capitalize transition active:scale-95 ${
+                      activo
+                        ? 'border-(--accent) bg-(--accent) text-[#fffdf8]'
+                        : 'border-(--border) bg-(--bg) text-(--text) hover:bg-(--accent-soft)'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
