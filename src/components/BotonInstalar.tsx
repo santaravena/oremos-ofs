@@ -9,11 +9,10 @@ export default function BotonInstalar() {
   const [eventoInstalacion, setEventoInstalacion] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [esIOS, setEsIOS] = useState(false);
-  const [mostrarGuiaIOS, setMostrarGuiaIOS] = useState(false);
+  const [mostrarGuia, setMostrarGuia] = useState(false);
   const [instalada, setInstalada] = useState(false);
 
   useEffect(() => {
-    // Detectar si ya está abierta como app instalada
     const modoStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone ===
@@ -24,13 +23,9 @@ export default function BotonInstalar() {
       return;
     }
 
-    // Detectar iPhone / iPad
     const ua = window.navigator.userAgent.toLowerCase();
-    const dispositivoIOS =
-      /iphone|ipad|ipod/.test(ua) && !('MSStream' in window);
-    setEsIOS(dispositivoIOS);
+    setEsIOS(/iphone|ipad|ipod/.test(ua) && !('MSStream' in window));
 
-    // Capturar el prompt nativo de Android / Chrome
     const manejarPrompt = (e: Event) => {
       e.preventDefault();
       setEventoInstalacion(e as BeforeInstallPromptEvent);
@@ -54,7 +49,7 @@ export default function BotonInstalar() {
     setEventoInstalacion(null);
   };
 
-  if (instalada || (!eventoInstalacion && !esIOS)) return null;
+  if (instalada) return null;
 
   return (
     <div class="mb-6">
@@ -77,29 +72,47 @@ export default function BotonInstalar() {
           </button>
         ) : (
           <button
-            onClick={() => setMostrarGuiaIOS(!mostrarGuiaIOS)}
+            onClick={() => setMostrarGuia(!mostrarGuia)}
             class="shrink-0 rounded-xl bg-(--accent) px-4 py-2 text-xs font-bold text-[#fffdf8] transition active:scale-95"
           >
-            {mostrarGuiaIOS ? 'Cerrar' : 'Cómo instalar'}
+            {mostrarGuia ? 'Cerrar' : 'Cómo instalar'}
           </button>
         )}
       </div>
 
-      {mostrarGuiaIOS && (
+      {mostrarGuia && (
         <div class="mt-2 rounded-2xl border border-(--border) bg-(--card) px-4 py-3 text-xs leading-relaxed text-(--text) shadow-sm">
-          <p class="mb-1 font-semibold">Para instalar en iPhone:</p>
-          <ol class="list-decimal space-y-1 pl-4 text-(--muted)">
-            <li>
-              Toca el botón <strong>Compartir</strong> (el cuadro con la flecha
-              hacia arriba abajo en Safari).
-            </li>
-            <li>
-              Baja un poco y elige <strong>Agregar a inicio</strong>.
-            </li>
-            <li>
-              Toca <strong>Agregar</strong> arriba a la derecha.
-            </li>
-          </ol>
+          {esIOS ? (
+            <>
+              <p class="mb-1 font-semibold">Para instalar en iPhone:</p>
+              <ol class="list-decimal space-y-1 pl-4 text-(--muted)">
+                <li>
+                  Toca el botón <strong>Compartir</strong> (el cuadro con la
+                  flecha hacia arriba en Safari).
+                </li>
+                <li>
+                  Baja un poco y elige <strong>Agregar a inicio</strong>.
+                </li>
+                <li>
+                  Toca <strong>Agregar</strong> arriba a la derecha.
+                </li>
+              </ol>
+            </>
+          ) : (
+            <>
+              <p class="mb-1 font-semibold">Para instalar en Android:</p>
+              <ol class="list-decimal space-y-1 pl-4 text-(--muted)">
+                <li>
+                  Toca los <strong>tres puntos (⋮)</strong> arriba a la derecha
+                  en Chrome.
+                </li>
+                <li>
+                  Elige <strong>Instalar aplicación</strong> o{' '}
+                  <strong>Agregar a la pantalla principal</strong>.
+                </li>
+              </ol>
+            </>
+          )}
         </div>
       )}
     </div>
