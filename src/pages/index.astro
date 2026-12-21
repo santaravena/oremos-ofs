@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import oraciones from '../data/oremos.json';
 import TecladoSalto from '../components/TecladoSalto';
 import BuscadorOremos from '../components/BuscadorOremos';
+import BotonInstalar from '../components/BotonInstalar';
 
 const numeros = oraciones.map((o) => o.numero);
 ---
@@ -29,11 +30,14 @@ const numeros = oraciones.map((o) => o.numero);
       <TecladoSalto client:load numerosDisponibles={numeros} />
     </header>
 
+    <!-- Botón de instalación rápida -->
+    <BotonInstalar client:load />
+
     <!-- Buscador + Secciones -->
     <BuscadorOremos client:load oraciones={oraciones} />
 
     <footer class="mt-12 text-center text-xs text-(--muted)">
-      Fraternidad San Luis Rey de Francia · Parral · Uso interno OFS
+      Oremos con el Hermano Francisco y la Hermana Clara · Uso interno OFS
     </footer>
   </main>
 </Layout>
