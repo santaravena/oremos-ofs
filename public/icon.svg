@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a2e16" />
+      <stop offset="100%" stop-color="#401f0d" />
+    </linearGradient>
+
+    
+    <linearGradient id="tauGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7" />
+      <stop offset="100%" stop-color="#e2cfb4" />
+    </linearGradient>
+
+    
+    <filter id="sombra" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#180a04" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="#e2cfb4" stroke-width="2" stroke-dasharray="8 6" opacity="0.25" />
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#e2cfb4" stroke-width="3" opacity="0.35" />
+
+  <g filter="url(#sombra)">
+    
+    <path d="M 112 126
+         C 112 114, 126 112, 160 114
+         L 352 114
+         C 386 112, 400 114, 400 126
+         C 400 138, 386 142, 356 144
+         L 302 146
+         C 292 147, 288 152, 288 162
+         L 288 350
+         C 288 382, 304 388, 308 392
+         C 304 398, 282 402, 256 402
+         C 230 402, 208 398, 204 392
+         C 208 388, 224 382, 224 350
+         L 224 162
+         C 224 152, 220 147, 210 146
+         L 156 144
+         C 126 142, 112 138, 112 126 Z" fill="url(#tauGrad)" />
+
+    
+    <g stroke="#e2cfb4" stroke-linecap="round" fill="none">
+      <path d="M 256 220 C 248 245, 236 270, 246 300" stroke-width="5" opacity="0.85" />
+      <path d="M 256 220 C 264 245, 276 270, 266 300" stroke-width="5" opacity="0.85" />
+
+      
+      <circle cx="242" cy="250" r="7" fill="#e2cfb4" stroke-width="2" />
+      <circle cx="245" cy="254" r="5" fill="#e2cfb4" />
+
+      
+      <circle cx="268" cy="272" r="7" fill="#e2cfb4" stroke-width="2" />
+      <circle cx="265" cy="276" r="5" fill="#e2cfb4" />
+
+      
+      <circle cx="246" cy="298" r="7" fill="#e2cfb4" stroke-width="2" />
+      <circle cx="244" cy="302" r="5" fill="#e2cfb4" />
+
+      <path d="M 246 305 C 242 320, 250 330, 246 342" stroke-width="4" opacity="0.85" />
+    </g>
+  </g>
+</svg>

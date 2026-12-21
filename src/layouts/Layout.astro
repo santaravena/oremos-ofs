@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar para evitar parpadeos
+      const tema = localStorage.getItem('oremos-tema') || 'papel';
+      document.documentElement.dataset.tema = tema;
+    </script>
+    <style is:global>
+      :root,
+      [data-tema='papel'] {
+        --bg: #f8f3e8;
+        --card: #fffdf8;
+        --text: #2c241e;
+        --muted: #786a5e;
+        --accent: #6e3b1f;
+        --accent-soft: rgba(110, 59, 31, 0.1);
+        --border: rgba(110, 59, 31, 0.14);
+      }
+      [data-tema='claro'] {
+        --bg: #fafaf9;
+        --card: #ffffff;
+        --text: #1c1917;
+        --muted: #57534e;
+        --accent: #5c3119;
+        --accent-soft: rgba(92, 49, 25, 0.08);
+        --border: rgba(28, 25, 23, 0.1);
+      }
+      [data-tema='noche'] {
+        --bg: #171412;
+        --card: #221d1a;
+        --text: #ede4d8;
+        --muted: #a69889;
+        --accent: #d89b6e;
+        --accent-soft: rgba(216, 155, 110, 0.15);
+        --border: rgba(237, 228, 216, 0.12);
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', system-ui, sans-serif;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .font-libro {
+        font-family: 'Lora', Georgia, serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased">
+    <slot />
+  </body>
+</html>
